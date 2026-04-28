@@ -1,0 +1,152 @@
+.pageContainer {
+  min-height: 100vh;
+  background-color: #525252;
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  font-family: "Times New Roman", Times, serif;
+}
+
+.slipWrapper {
+  background-color: white;
+  width: 100%;
+  max-width: 900px;
+  padding: 3rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  color: black;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2rem;
+  border-bottom: 3px solid black;
+  padding-bottom: 1rem;
+}
+
+.logoContainer {
+  flex: 0 0 120px;
+}
+
+.logoImage {
+  width: 100px;
+  height: auto;
+  object-fit: contain;
+}
+
+.headerText {
+  flex: 1;
+  text-align: center;
+}
+
+.headerText h1 {
+  font-size: 1.4rem;
+  font-weight: normal;
+  margin: 0 0 1rem 0;
+}
+
+.headerText h2 {
+  font-size: 1.2rem;
+  font-weight: normal;
+  margin: 0;
+}
+
+/* Tables Common */
+.slipWrapper table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+}
+
+.slipWrapper td, .slipWrapper th {
+  border: 2px solid black;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
+}
+
+.label {
+  font-weight: bold;
+  text-align: right;
+  width: 20%;
+}
+
+.value {
+  width: 30%;
+}
+
+/* Results Table Specifics */
+.resultsTable th {
+  background-color: #e5e7eb;
+  text-align: center;
+  font-weight: bold;
+}
+
+.center {
+  text-align: center;
+}
+
+.rightAlign {
+  text-align: right;
+  font-weight: bold;
+}
+
+.totalRow td {
+  font-weight: bold;
+}
+
+/* Footer Summary */
+.footerSection {
+  margin-top: 1rem;
+}
+
+.disclaimer {
+  text-align: center;
+  font-style: italic;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+  border: 2px solid black;
+  border-bottom: none;
+  padding: 0.25rem;
+}
+
+.summaryTable td {
+  background-color: #e5e7eb;
+  font-weight: bold;
+}
+
+.summaryLabel {
+  width: 70%;
+  text-align: center;
+}
+
+.summaryValue {
+  width: 30%;
+  text-align: center;
+}
+
+/* Not Found View */
+.notFoundContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  font-family: sans-serif;
+  color: #1f2937;
+}
+
+.notFoundContainer h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.backLink {
+  margin-top: 2rem;
+  padding: 0.75rem 1.5rem;
+  background-color: #166534;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+}

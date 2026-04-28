@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model StudentProfile {
+  id             String         @id @default(uuid())
+  matricNo       String         @unique
+  gender         String?
+  college        String?
+  department     String?
+  courseOfStudy  String?
+  admissionMode  String?
+  results        ResultRecord[]
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+}
+
+model ResultRecord {
+  id               String          @id @default(uuid())
+  studentId        String
+  student          StudentProfile  @relation(fields: [studentId], references: [id])
+  session          String          
+  semester         String          
+  gpa              Float?
+  cgpa             Float?
+  classOfDegree    String?
+  totalCreditUnits Int?
+  totalGradePoints Int?
+  courseResults    CourseResult[]
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  @@unique([studentId, session, semester])
+}
+
+model CourseResult {
+  id             String       @id @default(uuid())
+  resultRecordId String
+  resultRecord   ResultRecord @relation(fields: [resultRecordId], references: [id], onDelete: Cascade)
+  courseCode     String
+  courseTitle    String
+  creditUnit     Int
+  grade          String
+  gradePoints    Int
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
