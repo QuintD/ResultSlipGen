@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { uploadExcelResults } from '@/app/actions/uploadResults';
+import Link from 'next/link';
 import styles from './upload.module.css';
 
 export default function UploadResultsPage() {
@@ -61,6 +62,11 @@ export default function UploadResultsPage() {
 
   return (
     <div className={styles.container}>
+      <div className={styles.headerLinks}>
+        <Link href="/results" className={styles.navLink}>
+          Go to Results Portal →
+        </Link>
+      </div>
       <div className={styles.uploadCard}>
         <h1 className={styles.title}>Upload Student Results</h1>
         <p className={styles.subtitle}>Upload an Excel (.xlsx) file containing student course results.</p>

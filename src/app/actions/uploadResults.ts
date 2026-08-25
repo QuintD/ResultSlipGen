@@ -1,9 +1,8 @@
 'use server';
 
 import { parseExcelBuffer } from '@/lib/excelParser';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/lib/prisma';
 
-const prisma = new PrismaClient();
 
 function getGradePoints(grade: string): number {
   const g = grade.toUpperCase().trim();
@@ -34,11 +33,17 @@ export async function uploadExcelResults(formData: FormData) {
     }
 
     const buffer = Buffer.from(await file.arrayBuffer());
-    const data = parseExcelBuffer(buffer);
+    const parseResult = parseExcelBuffer(buffer);
 
-    if (!data || data.length === 0) {
-      return { success: false, error: 'Empty or invalid Excel file' };
+    if (!parseResult.success || !parseResult.data || parseResult.data.length === 0) {
+      return { 
+        success: false, 
+        error: parseResult.diagnostics || 'Empty or invalid Excel file. Please ensure your Excel sheet has a Matric/Reg No column and student rows.' 
+      };
     }
+
+    const data = parseResult.data;
+
 
     // Process the data in a transaction to ensure integrity
     await prisma.$transaction(async (tx) => {
@@ -47,6 +52,7 @@ export async function uploadExcelResults(formData: FormData) {
         const student = await tx.studentProfile.upsert({
           where: { matricNo: row.matricNo },
           update: {
+            name: row.name || undefined,
             college: college,
             department: department,
             courseOfStudy: department, // Same as department
@@ -54,12 +60,14 @@ export async function uploadExcelResults(formData: FormData) {
           },
           create: {
             matricNo: row.matricNo,
+            name: row.name || null,
             college: college,
             department: department,
             courseOfStudy: department,
             admissionMode: 'Regular',
           },
         });
+
 
         // Determine class of degree loosely based on CGPA for remarks/slip if not explicitly provided
         // We will just use standard Nigerian University CGPA logic if needed, or leave blank.
@@ -79,6 +87,7 @@ export async function uploadExcelResults(formData: FormData) {
             },
           },
           update: {
+            gpa: row.gpa,
             cgpa: row.cgpa,
             classOfDegree: classOfDegree,
             totalCreditUnits: row.tcl,
@@ -88,6 +97,7 @@ export async function uploadExcelResults(formData: FormData) {
             studentId: student.id,
             session: session,
             semester: semester,
+            gpa: row.gpa,
             cgpa: row.cgpa,
             classOfDegree: classOfDegree,
             totalCreditUnits: row.tcl,

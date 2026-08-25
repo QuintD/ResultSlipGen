@@ -10,6 +10,7 @@ datasource db {
 model StudentProfile {
   id             String         @id @default(uuid())
   matricNo       String         @unique
+  name           String?
   gender         String?
   college        String?
   department     String?

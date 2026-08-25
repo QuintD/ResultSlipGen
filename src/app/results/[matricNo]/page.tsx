@@ -1,9 +1,9 @@
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/lib/prisma';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import styles from './slip.module.css';
+import PrintButton from './PrintButton';
 
-const prisma = new PrismaClient();
 
 export default async function ResultSlipPage({ params }: { params: Promise<{ matricNo: string }> }) {
   const resolvedParams = await params;
@@ -41,6 +41,7 @@ export default async function ResultSlipPage({ params }: { params: Promise<{ mat
   return (
     <div className={styles.pageContainer}>
       <div className={styles.slipWrapper}>
+        <PrintButton />
         
         {/* Header Section */}
         <div className={styles.header}>
@@ -65,8 +66,8 @@ export default async function ResultSlipPage({ params }: { params: Promise<{ mat
             <tr>
               <td className={styles.label}>Matric No:</td>
               <td className={styles.value}>{student.matricNo}</td>
-              <td className={styles.label}>Gender:</td>
-              <td className={styles.value}>{student.gender || 'No info available'}</td>
+              <td className={styles.label}>Name:</td>
+              <td className={styles.value}>{student.name || student.gender || 'No info available'}</td>
             </tr>
             <tr>
               <td className={styles.label}>College:</td>
@@ -120,9 +121,17 @@ export default async function ResultSlipPage({ params }: { params: Promise<{ mat
             ))}
             <tr className={styles.totalRow}>
               <td colSpan={3} className={styles.rightAlign}>TOTAL FOR SEMESTERS</td>
-              <td className={styles.center}>{latestResult.totalCreditUnits}</td>
+              <td className={styles.center}>
+                {latestResult.totalCreditUnits !== null && latestResult.totalCreditUnits !== undefined && latestResult.totalCreditUnits > 0
+                  ? latestResult.totalCreditUnits
+                  : courses.reduce((acc, c) => acc + c.creditUnit, 0)}
+              </td>
               <td></td>
-              <td className={styles.center}>{latestResult.totalGradePoints}</td>
+              <td className={styles.center}>
+                {latestResult.totalGradePoints !== null && latestResult.totalGradePoints !== undefined && latestResult.totalGradePoints > 0
+                  ? latestResult.totalGradePoints
+                  : courses.reduce((acc, c) => acc + c.gradePoints, 0)}
+              </td>
             </tr>
           </tbody>
         </table>
@@ -130,21 +139,23 @@ export default async function ResultSlipPage({ params }: { params: Promise<{ mat
         {/* Footer Summary */}
         <div className={styles.footerSection}>
           <div className={styles.disclaimer}>
-            Disclaimer: This result is subject to senate final approval
+            Disclaimer: This result is as approved by senate for students knowledge
           </div>
           <table className={styles.summaryTable}>
             <tbody>
               <tr>
                 <td className={styles.summaryLabel}>GPA as at {latestResult.session} Session - {latestResult.semester}</td>
                 <td className={styles.summaryValue}>
-                  {latestResult.totalCreditUnits && latestResult.totalGradePoints 
-                    ? (latestResult.totalGradePoints / latestResult.totalCreditUnits).toFixed(2) 
-                    : 'N/A'}
+                  {latestResult.gpa !== null && latestResult.gpa !== undefined && !isNaN(latestResult.gpa) && latestResult.gpa > 0
+                    ? latestResult.gpa.toFixed(2)
+                    : (latestResult.totalCreditUnits && latestResult.totalGradePoints 
+                        ? (latestResult.totalGradePoints / latestResult.totalCreditUnits).toFixed(2) 
+                        : 'N/A')}
                 </td>
               </tr>
               <tr>
                 <td className={styles.summaryLabel}>CGPA as at {latestResult.session} Session - {latestResult.semester}</td>
-                <td className={styles.summaryValue}>{latestResult.cgpa?.toFixed(2) || 'N/A'}</td>
+                <td className={styles.summaryValue}>{latestResult.cgpa !== null && latestResult.cgpa !== undefined ? latestResult.cgpa.toFixed(2) : 'N/A'}</td>
               </tr>
               <tr>
                 <td className={styles.summaryLabel}>Class of Degree as at {latestResult.session} Session - {latestResult.semester}</td>
@@ -152,6 +163,20 @@ export default async function ResultSlipPage({ params }: { params: Promise<{ mat
               </tr>
             </tbody>
           </table>
+        </div>
+
+        {/* Signature & Stamp Section */}
+        <div className={styles.signatureSection}>
+          <div className={styles.signatureBox}>
+            <div className={styles.signatureLine}></div>
+            <div className={styles.designationTitle}>Level Adviser</div>
+            <div className={styles.subText}>(Signature & Date)</div>
+          </div>
+          <div className={styles.stampBox}>
+            <div className={styles.stampCircle}>
+              <span>Official Stamp</span>
+            </div>
+          </div>
         </div>
 
       </div>

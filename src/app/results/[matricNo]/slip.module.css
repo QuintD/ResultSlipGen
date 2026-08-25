@@ -14,6 +14,27 @@
   padding: 3rem;
   box-shadow: 0 10px 30px rgba(0,0,0,0.5);
   color: black;
+  position: relative;
+}
+
+/* Print Button */
+.printButton {
+  position: absolute;
+  top: -50px;
+  right: 0;
+  background-color: #166534;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  transition: background-color 0.2s;
+}
+
+.printButton:hover {
+  background-color: #14532d;
 }
 
 /* Header */
@@ -125,6 +146,65 @@
   text-align: center;
 }
 
+/* Signature & Stamp Section */
+.signatureSection {
+  margin-top: 3.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 1rem;
+}
+
+.signatureBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 260px;
+}
+
+.signatureLine {
+  width: 100%;
+  border-bottom: 2px solid black;
+  margin-bottom: 0.5rem;
+  height: 40px;
+}
+
+.designationTitle {
+  font-weight: bold;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.subText {
+  font-size: 0.85rem;
+  color: #4b5563;
+  font-style: italic;
+  margin-top: 2px;
+}
+
+.stampBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stampCircle {
+  width: 110px;
+  height: 110px;
+  border: 2px dashed #6b7280;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
 /* Not Found View */
 .notFoundContainer {
   display: flex;
@@ -150,3 +230,23 @@
   border-radius: 8px;
   font-weight: bold;
 }
+
+/* Print Styles */
+@media print {
+  .noPrint {
+    display: none !important;
+  }
+  .pageContainer {
+    background-color: white;
+    padding: 0;
+  }
+  .slipWrapper {
+    box-shadow: none;
+    max-width: 100%;
+    padding: 0;
+  }
+  .signatureSection {
+    margin-top: 4rem;
+  }
+}
+
